@@ -55,13 +55,17 @@ The input files are:
   * kernels: each event will have a kernel, from the adjoint simulation stage.
   * event weighting files: to balance the geometric distribution of earthquakes.
 
-### Workflow:
-  1. Sum all the kernels using the source weighting file
-  2. Smooth the summed kernels
-  3. Precondition on the smoothed kernel.
-  4. Calculate the update direction.
-  5. Update the model using a few step-length
-  6. Use line search to determine the optimal step length
-  7. update the model.
+### 1. Workflow:
+  1. calculate the earthquake source:
+  1. Sum all the kernels using the source weighting file: determine the condition number of weightings
+  1. Smooth the summed kernels: determine the smoothing length
+  1. Precondition on the smoothed kernel: determined the precondition condition number
+  1. Calculate the update direction based on the optimization algorithm
+  1. Update the model using a few step-length, say 
+  1. Use line search to determine the optimal step length
+  1. update the model.
+
+Compared to other blocks, the post-processing is the least computational-intensive one(if not considering the line search). After we summed all the kernels, we only need to deal with one kernel file. But this is the step that involves a lot of human interaction. Specifically, in each step, you will choose the hyper-parameter and visually check the kernels(convert them into vtk files and plot them in the `paraview`).
+
 
  
