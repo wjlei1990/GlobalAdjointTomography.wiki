@@ -1,1 +1,1 @@
-log
+Global Adjoint Tomography
