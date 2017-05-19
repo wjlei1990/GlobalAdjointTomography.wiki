@@ -5,7 +5,7 @@ This is the introduction to the workflow of adjoint tomography. There are severa
   4. post-processing
   5. go to step 1 until converge
 
-## 1. Forward simulation
+# 1. Forward simulation
 The forward simulation generates the synthetic seismograms based on the starting model. For one forward simulation , the input files includes:
   * CMTSOLUTION
   * STATIONS file(for that event)
@@ -16,8 +16,10 @@ After the simulation is done, you should be able to get synthetic seismogram and
 
 On Titan, you should check not only the existence of output files, also the stability of forward simulation by checking the `OUTPUT_FILES/output_solver.txt` file. This validation function is already included in the package of `seisforward` by calling `seisforward-validate_jobs`.
 
-## Data processing.
+# Data processing.
+The data processing is using observed and the synthetic waveform, generated from the forward simulation, get the adjoint source files.
 
+### 1. Workflow
 The detailed data processing workflow includes:
   1. signal processing on the observed seismogram
   2. signal processing on the synthetic seismogram
@@ -27,8 +29,39 @@ The detailed data processing workflow includes:
   6. create weights on windows(filtered ones)
   7. create raw adjoint sources(on filtered windows)
   8. combine adjoint sources from different category based on the raw adjoint source and window weights.
+  9. generate `STATIONS_ADJOINT` file for each event.
 
-A few important notes:
+Most of the methods are already implemented in the `pypaw`. Only the adjoint stations conversion is not there yet(it is now some scripts I write, which hasn't been included in the workflow management tools).
+
+### 2. Checkpoints
+There are a few checkpoints which you need to pay attention to:
   * After filtering the windows, you should check carefully the statistics of measurements and windows, make sure the outliers are eliminated after this stage.
-  * This is a global operation between step 5 and 6.
+  * This is a global operation between step 5 and 6, which you need to determine the category weighting using all the windows generate for this iteration. Make sure you **STOP** here and calculate the category weightings.
+  * For some events, if there is no windows selected for a period band(window file empty dictionary, as `{}`), you may see the workflow regard those jobs as failure. You need check carefully whether it is due to the failure or none windows.
+
+# Adjoint simulation.
+The adjoint simulation uses the adjoint source, generated from the data processing stage, to calculate the kernels(misfit gradients).
+The input files you needed at this stage:
+  1. Adjoint sources files
+  2. `STATIONS_ADJOINT` for each event
+  3. forward wavefield saved on the disk(from forward simulation stage)
+
+Launch the adjoint simulation and it usually takes about 25-35 minutes to run for each event on Titan using the current resolution. After the simulation is done, you should check both the `kernels.bp` file and `OUTPUT_FILES/output_solver.txt`, as stated in the forward simulation.
+
+# Postprocessing
+The postprocessing stage will take the kernels as inputs, generate the model update.
+
+The input files are:
+  * kernels: each event will have a kernel, from the adjoint simulation stage.
+  * event weighting files: to balance the geometric distribution of earthquakes.
+
+### Workflow:
+  1. Sum all the kernels using the source weighting file
+  2. Smooth the summed kernels
+  3. Precondition on the smoothed kernel.
+  4. Calculate the update direction.
+  5. Update the model using a few step-length
+  6. Use line search to determine the optimal step length
+  7. update the model.
+
  
