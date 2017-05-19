@@ -14,12 +14,13 @@ The forward simulation generates the synthetic seismograms based on the starting
 Set the `SIMULATION_TYPE=1` and `SAVE_FORWARD=true` in the `DATA/PAR_FILE`
 After the simulation is done, you should be able to get synthetic seismogram and forward wavefield saved on the disk.
 
+### 1.1 Checkpoints
 On Titan, you should check not only the existence of output files, also the stability of forward simulation by checking the `OUTPUT_FILES/output_solver.txt` file. This validation function is already included in the package of `seisforward` by calling `seisforward-validate_jobs`.
 
 # 2. Data processing.
 The data processing is using observed and the synthetic waveform, generated from the forward simulation, get the adjoint source files.
 
-### 1. Workflow
+### 2.1 Workflow description
 The detailed data processing workflow includes:
   1. signal processing on the observed seismogram
   2. signal processing on the synthetic seismogram
@@ -33,7 +34,7 @@ The detailed data processing workflow includes:
 
 Most of the methods are already implemented in the `pypaw`. Only the adjoint stations conversion is not there yet(it is now some scripts I write, which hasn't been included in the workflow management tools).
 
-### 2. Checkpoints
+### 2.2 Checkpoints
 There are a few checkpoints which you need to pay attention to:
   * After filtering the windows, you should check carefully the statistics of measurements and windows, make sure the outliers are eliminated after this stage.
   * This is a global operation between step 5 and 6, which you need to determine the category weighting using all the windows generate for this iteration. Make sure you **STOP** here and calculate the category weightings.
@@ -46,7 +47,10 @@ The input files you needed at this stage:
   2. `STATIONS_ADJOINT` for each event
   3. forward wavefield saved on the disk(from forward simulation stage)
 
-Launch the adjoint simulation and it usually takes about 25-35 minutes to run for each event on Titan using the current resolution. After the simulation is done, you should check both the `kernels.bp` file and `OUTPUT_FILES/output_solver.txt`, as stated in the forward simulation.
+Launch the adjoint simulation and it usually takes about 25-35 minutes to run for each event on Titan using the current resolution.
+
+### 3.1 Checkpoints
+After the simulation is done, you should check both the `kernels.bp` file and `OUTPUT_FILES/output_solver.txt`, as stated in the forward simulation.
 
 # 4. Postprocessing
 The postprocessing stage will take the kernels as inputs, generate the model update.
@@ -55,7 +59,7 @@ The input files are:
   * kernels: each event will have a kernel, from the adjoint simulation stage.
   * event weighting files: to balance the geometric distribution of earthquakes.
 
-### 1. Workflow:
+### 1. Workflow description:
   1. calculate the earthquake source: condition number of weightings as hyper-parameter
   1. Sum all the kernels using the source weighting file.
   1. Smooth the summed kernels: smoothing length as the hyper-parameter
@@ -77,8 +81,10 @@ Workflow of line search:
   1. measure the misfit on different step length using the same weighting in the forward simulation.
   1. pick the model with minimum overall misfit.
 
-The forward simulation launch and data processing is already implemented in `seisforward` and `pypaw`.
+The forward simulation launch and data processing is already implemented in `seisforward` and `pypaw`. Once you get the model with minimum misfit, you can get into the next iteration.
 
-Once you get the model with minimum misfit, you can get into the next iteration.
+### 4.2 Checkpionts
+1. Visually check the model update make sense.
+2. Plot the line search misfit change.
 
  
