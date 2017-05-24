@@ -17,8 +17,8 @@ The workflow is already stated in the [Overview](https://github.com/wjlei1990/Gl
   1. **Measurements** in windows
   1. **Filtering windows** based on the measurements
 
-### 2.2 Step between workflow 1 and 2
-Generate the category weights based on the number of windows in each category. Example is located at `/ccs/proj/geo111/wenjie/test/simpy/window_counts`. It is also good to have some statistic on the window and measurements at this stage, make sure there is no bad measurements included in this stage.
+### 2.2 Step between sub-workflow 1 and 2
+Generate the **category weights** based on the number of windows in each category. Example is located at `/ccs/proj/geo111/wenjie/test/simpy/window_counts`. It is also good to have some statistic on the window and measurements at this stage, make sure there is no bad measurements included in this stage.
 
 ### 2.3 Sub-Workflow 2:
   1. Create **weights** on windows(filtered ones)
