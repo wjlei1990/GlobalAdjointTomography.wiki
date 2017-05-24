@@ -5,13 +5,19 @@ Software requirements includes:
   * seisforward: for simple job management
 
 ## 1. Preparation
-1. **Prepare data**
+1. **Prepare input data**
    * CMTSOLUTION for each earthquake event
    * STATIONS for each earthquake event
    * input model file(if use model not in SPECFEM pacakge)
 
-1. **Compile SPECFEM and run mesher**
-   1. compile SPECFEM: `bin/xmeshfem3d` and `bin/xspecfem3D` should be generated. 
-   1. Run the mesh to generate the mesh file based on your model choice.
+1. **Compile SPECFEM**
+    * Check the `DATA/Par_file` to make sure every flag is correct.
+    * Compile SPECFEM
 
-## 2. Launch forward simulation**
+    You will get executable, `bin/xmeshfem3d` and `bin/xspecfem3D` after success compilation.
+
+1. **Generate mesh**
+   1. Run the mesh to generate the mesh file based on your model choice
+
+## 2. Launch forward simulation
+  In this step, we used the `seisflow` to help us manage the forward simulation running on Titan. Note that even the `seisforward` should be installed and run on RHEA but job should be launched on Titan.
