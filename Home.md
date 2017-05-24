@@ -9,7 +9,7 @@ Welcome to the GlobalAdjointTomography wiki!
         1. [Data Preprocessing](https://github.com/wjlei1990/GlobalAdjointTomography/wiki/Data-Preprocessing)
         1. [Adjoint Simulation](https://github.com/wjlei1990/GlobalAdjointTomography/wiki/Adjoint-Simulation)
         1. [Kernel Postprocessing](https://github.com/wjlei1990/GlobalAdjointTomography/wiki/Kernel-Postprocessing)
-        1. [Line Search]()
+        1. [Line Search](https://github.com/wjlei1990/GlobalAdjointTomography/wiki/Line-Search)
 1. [Inversion log](http://github.com)
     * [M16]()
     * [M17]()
