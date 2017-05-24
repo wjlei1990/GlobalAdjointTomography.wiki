@@ -17,7 +17,7 @@ After the simulation is done, you should be able to get synthetic seismogram and
 ### 1.1 Checkpoints
 On Titan, you should check not only the existence of output files, also the stability of forward simulation by checking the `OUTPUT_FILES/output_solver.txt` file. This validation function is already included in the package of `seisforward` by calling `seisforward-validate_jobs`.
 
-# 2. Data processing.
+# 2. Data processing
 The data processing is using observed and the synthetic waveform, generated from the forward simulation, get the adjoint source files.
 
 ### 2.1 Workflow description
@@ -27,12 +27,13 @@ The detailed data processing workflow includes:
   3. window selection
   4. measurements in windows
   5. filtering windows based on the measurements
+  5. (..**stop** here to generate the category weights)
   6. create weights on windows(filtered ones)
   7. create raw adjoint sources(on filtered windows)
   8. combine adjoint sources from different category based on the raw adjoint source and window weights.
   9. generate `STATIONS_ADJOINT` file for each event.
 
-Most of the methods are already implemented in the `pypaw`. Only the adjoint stations conversion is not there yet(it is now some scripts I write, which hasn't been included in the workflow management tools).
+Most of the methods are already implemented in the `pypaw`, except step 6.
 
 ### 2.2 Checkpoints
 There are a few checkpoints which you need to pay attention to:
@@ -40,7 +41,7 @@ There are a few checkpoints which you need to pay attention to:
   * This is a global operation between step 5 and 6, which you need to determine the category weighting using all the windows generate for this iteration. Make sure you **STOP** here and calculate the category weightings.
   * For some events, if there is no windows selected for a period band(window file empty dictionary, as `{}`), you may see the workflow regard those jobs as failure. You need check carefully whether it is due to the failure or none windows.
 
-# 3. Adjoint simulation.
+# 3. Adjoint simulation
 The adjoint simulation uses the adjoint source, generated from the data processing stage, to calculate the kernels(misfit gradients).
 The input files you needed at this stage:
   1. Adjoint sources files
