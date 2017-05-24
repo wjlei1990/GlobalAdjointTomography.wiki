@@ -7,7 +7,7 @@ software requirements include:
 ## 1. Preparation
 After the forward simulation, you will get all the synthetic seismogram. You need to copy all the synthetic to one directory for future processing using `simpy`.
 
-### 2. Workflow.
+## 2. Workflow.
 The workflow is already stated in the [Overview](https://github.com/wjlei1990/GlobalAdjointTomography/wiki/Workflow#2-data-processing) page. For now, it is good to split the workflow into two parts.
 
 ### 2.1 Sub-Workflow 1:
@@ -25,3 +25,5 @@ Generate the **category weights** based on the number of windows in each categor
   1. Create **raw adjoint sources**(on filtered windows)
   1. **Combine adjoint sources** from different category based on the raw adjoint source and window weights.
   1. Generate `STATIONS_ADJOINT` file for each event.
+
+After the pre-processing stage, you should get one adjoint ASDF file and one `STATIONS_ADJOINT` for each earthquake event. Those files will be used in the adjoint simulation stage.
