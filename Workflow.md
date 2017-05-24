@@ -39,7 +39,6 @@ Most of the methods are already implemented in the `pypaw`, except step 6.
 There are a few checkpoints which you need to pay attention to:
   * After filtering the windows, you should check carefully the statistics of measurements and windows, make sure the outliers are eliminated after this stage.
   * This is a global operation between step 5 and 6, which you need to determine the category weighting using all the windows generate for this iteration. Make sure you **STOP** here and calculate the category weightings.
-  * For some events, if there is no windows selected for a period band(window file empty dictionary, as `{}`), you may see the workflow regard those jobs as failure. You need check carefully whether it is due to the failure or none windows.
 
 # 3. Adjoint simulation
 The adjoint simulation uses the adjoint source, generated from the data processing stage, to calculate the kernels(misfit gradients).
