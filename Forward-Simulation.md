@@ -21,3 +21,6 @@ Software requirements includes:
 
 ## 2. Launch forward simulation
   In this step, we used the `seisflow` to help us manage the forward simulation running on Titan. Note that even the `seisforward` should be installed and run on RHEA but job should be launched on Titan.
+
+Example for launching the M18 is located at:
+`/ccs/proj/geo111/wenjie/AdjointTomography/M18/forward_simulation/seisforward`.
