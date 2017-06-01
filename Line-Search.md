@@ -27,3 +27,5 @@ An example for setting up:
 
 ### 1.3 Calculate overall misfit and pick the best model
 Using the weights and measurements files to calculate the overall misfit in each category and overall. Pick the model with the smallest overall misfit.
+
+The script to calculated the overall misfit is: `/ccs/proj/geo111/wenjie/AdjointTomography/M18/line_search/measurements/misfit`
