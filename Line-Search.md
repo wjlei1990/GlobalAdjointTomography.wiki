@@ -36,3 +36,6 @@ An example for setting up:
 Using the weights and measurements files to calculate the overall misfit in each category and overall. Pick the model with the smallest overall misfit.
 
 The script to calculated the overall misfit is: `/ccs/proj/geo111/wenjie/AdjointTomography/M18/line_search/measurements/misfit`
+
+### Evaluate the overall performance.
+You may want to keep an eye on the overall misfit and the number of windows over iterations. The data and scripts are located in: `/ccs/proj/geo111/wenjie/AdjointTomography/compare_iterations`.
