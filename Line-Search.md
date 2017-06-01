@@ -1,9 +1,8 @@
 Line search
 
-## Workflow
-An example could be found in: `/ccs/proj/geo111/wenjie/AdjointTomography/M18/line_search`.
+## 1. Workflow
 
-### Forward simulation
+### 1.1 Forward simulation
 Launch the forward simulation for each perturbed models.
 
 Workflow:
@@ -18,7 +17,7 @@ An example for setting up:
 
 In the forward simulation, you need to set the simulation type to forward simulation and `save_forward` to `false`, because you only need the seismograms to make measurements. 
 
-### Make measurements
+### 1.2 Make measurements
 1. Signal processing on the new synthetic seismograms.
 2. Using the existing window to make measurements on observed and synthetic seismogram
 
@@ -26,5 +25,5 @@ An example for setting up:
   * job submission directory(simpy): `/ccs/proj/geo111/wenjie/AdjointTomography/M18/line_search/measurements/simpy`
   * the running directory for data processing is: `/lustre/atlas/proj-shared/geo111/Wenjie/DATA_M18.ls`.
 
-### Calculate overall misfit and pick the best model
+### 1.3 Calculate overall misfit and pick the best model
 Using the weights and measurements files to calculate the overall misfit in each category and overall. Pick the model with the smallest overall misfit.
