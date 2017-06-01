@@ -18,7 +18,8 @@ The workflow is already stated in the [Overview](https://github.com/wjlei1990/Gl
   1. **Filtering windows** based on the measurements
 
 Be sure to modify:
-  * `params/CreateWindows/window.17_40.param.yml` because it contains the absolute path of window parameter file.
+  * `params/CreateWindows/window.17_40.param.yml`: because it contains the absolute path of window parameter file
+  * `configs/proc_obsd.config.yml`: set the number of serial and simultaneous jobs 
 
 ### 2.2 Step between sub-workflow 1 and 2
 Generate the **category weights** based on the number of windows in each category. Example is located at `/ccs/proj/geo111/wenjie/test/simpy/window_counts`. It is also good to have some statistic on the window and measurements at this stage, make sure there is no bad measurements included in this stage.
